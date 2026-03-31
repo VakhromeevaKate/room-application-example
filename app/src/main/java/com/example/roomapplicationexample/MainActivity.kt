@@ -24,6 +24,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NotesScreen(viewModel: NoteViewModel = hiltViewModel()) {
     val notes by viewModel.notes.collectAsState()
@@ -32,6 +33,15 @@ fun NotesScreen(viewModel: NoteViewModel = hiltViewModel()) {
     var contentInput by remember { mutableStateOf("") }
 
     Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text("ToDo list") },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.primaryContainer,
+                    titleContentColor = MaterialTheme.colorScheme.primary
+                )
+            )
+        },
         floatingActionButton = {
             FloatingActionButton(onClick = { showDialog = true }) {
                 Text("+")
@@ -61,6 +71,7 @@ fun NotesScreen(viewModel: NoteViewModel = hiltViewModel()) {
         }
     }
 
+    // Диалог добавления остаётся без изменений
     if (showDialog) {
         AlertDialog(
             onDismissRequest = { showDialog = false },
